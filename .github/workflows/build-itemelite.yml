@@ -1,0 +1,34 @@
+name: Build SnifferItemElite
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "SnifferItemElite.zip"
+      - ".github/workflows/build-itemelite.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Extract
+        run: unzip -o SnifferItemElite.zip
+
+      - name: Build
+        run: mvn -f SnifferItemElite/pom.xml clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnifferItemElite-JAR
+          path: SnifferItemElite/target/*.jar
