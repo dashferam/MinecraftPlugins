@@ -13,18 +13,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
-          cache: maven
-
-      - name: Check Java
-        run: |
-          java -version
-          mvn -version
-
       - name: Extract plugins
         run: |
           mkdir -p work jars
@@ -39,6 +27,19 @@ jobs:
 
             unzip -oq "$zip" -d "work/$plugin"
           done
+
+          echo "All plugins extracted."
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Check Java
+        run: |
+          java -version
+          mvn -version
 
       - name: Build plugins
         run: |
@@ -77,7 +78,6 @@ jobs:
             fi
           done
 
-          echo "========== RESULTS =========="
           ls -lh jars/
 
           if [ -n "$failed" ]; then
