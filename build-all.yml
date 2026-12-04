@@ -1,0 +1,37 @@
+name: Build all plugins
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build every zip in the repository
+        run: |
+          mkdir -p jars
+          failed=""
+          for zip in Sniffer*.zip; do
+            unzip -oq "$zip" -d work
+          done
+          for dir in work/*/; do
+            name=$(basename "$dir")
+            echo "::group::$name"
+            if mvn -B package -f "$dir/pom.xml"; then
+              cp "$dir"target/*.jar jars/
+            else
+              failed="$failed $name"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::Build failed:$failed"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugins
+          path: jars/*.jar
