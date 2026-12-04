@@ -1,0 +1,15 @@
+name: ShadowSystem
+version: 1.0.0
+main: com.astra.shadowsystem.ShadowSystem
+api-version: '1.21'
+author: ASTRA
+description: Solo Leveling inspired progression system.
+commands:
+  system:
+    description: Opens the System GUI.
+    aliases: [sl, shadow]
+  status:
+    description: Shows player status.
+permissions:
+  shadowsystem.use:
+    default: true

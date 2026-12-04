@@ -1,0 +1,19 @@
+xp:
+  base-per-kill: 18
+  level-base: 100
+  level-step: 50
+  shadow-extraction-chance-percent: 15
+  max-shadows: 10
+stats:
+  points-per-level: 3
+  max-stat: 100
+  vitality-health-per-point: 1.0
+  agility-walk-speed-per-point: 0.002
+combat:
+  strength-damage-percent-per-point: 2.0
+shadows:
+  max-active: 3
+  lifetime-seconds: 180
+skills:
+  shadow-step-cooldown-seconds: 30
+  monarch-presence-cooldown-seconds: 45
