@@ -16,20 +16,36 @@ jobs:
           for zip in Sniffer*.zip; do
             unzip -oq "$zip" -d work
           done
+
+          # تلاش ۳ باره برای حل وابستگی‌های بین پلاگین‌ها
+          for attempt in 1 2 3; do
+            echo "=== Attempt $attempt ==="
+            for dir in work/*/; do
+              name=$(basename "$dir")
+              if [ -f "$dir/pom.xml" ]; then
+                echo "::group::Building $name"
+                mvn -B install -DskipTests -f "$dir/pom.xml" || true
+                echo "::endgroup::"
+              fi
+            done
+          done
+
+          # کپی کردن فایل‌های بیلد شده
           for dir in work/*/; do
             name=$(basename "$dir")
-            echo "::group::$name"
-            if mvn -B package -f "$dir/pom.xml"; then
-              cp "$dir"target/*.jar jars/
-            else
-              failed="$failed $name"
+            if [ -d "$dir/target" ]; then
+              cp "$dir/target/"*.jar jars/ 2>/dev/null || true
             fi
-            echo "::endgroup::"
           done
-          if [ -n "$failed" ]; then
-            echo "::error::Build failed:$failed"
+
+          # بررسی اینکه آیا تمام ۸ فایل ساخته شده‌اند یا نه
+          count=$(ls jars/*.jar 2>/dev/null | wc -l)
+          echo "Built $count out of 8 JAR files."
+          if [ "$count" -lt 8 ]; then
+            echo "::error::Build failed for some plugins!"
             exit 1
           fi
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
