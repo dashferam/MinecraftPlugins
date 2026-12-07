@@ -1,0 +1,51 @@
+name: Build SnifferItemElite
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: SnifferItemElite/pom.xml
+
+      - name: Build Plugin
+        working-directory: SnifferItemElite
+        run: mvn --batch-mode clean package
+
+      - name: Prepare JAR
+        working-directory: SnifferItemElite
+        run: |
+          mkdir -p release
+          find target -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            ! -name 'original-*.jar' \
+            -exec cp {} release/ \;
+          COUNT=$(find release -maxdepth 1 -name '*.jar' | wc -l)
+          if [ "$COUNT" -ne 1 ]; then
+            echo "Expected exactly one JAR, found $COUNT"
+            exit 1
+          fi
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnifferItemElite-JAR
+          path: SnifferItemElite/release/*.jar
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,127 @@
+# ItemElite - all values below are the balance values from the design document.
+# Cooldowns are in seconds, distances/radii in blocks, damage in HP (2 HP = 1 heart).
+
+# Abilities are disabled in these worlds
+disabled-worlds: []
+# Safe zones where abilities are disabled. Format: "world,x1,y1,z1,x2,y2,z2"
+safe-zones: []
+
+phantom_reaper:
+  unique: false            # true = only one copy can ever be given with /itemelite give
+  blink-distance: 6
+  blink-cooldown: 5
+  soul-drain-damage: 2.0   # 1 heart extra damage per hit
+  soul-drain-interval: 2   # seconds between drains
+
+lightning_bow:
+  range: 20                # lightning only strikes if the arrow lands within this distance
+  lightning-damage: 4.0    # extra damage around the strike (visual lightning, no fire)
+  rain-radius: 6
+  rain-height: 4
+  rain-arrows: 3
+  rain-cooldown: 3
+
+blood_reaper:
+  slash-range: 8
+  slash-damage: 4.0        # 2 hearts
+  slash-cooldown: 8
+  absorb-chance: 0.20
+  absorb-heal: 1.0         # half a heart
+
+void_crusher:
+  smash-radius: 5
+  smash-damage: 6.0        # 3 hearts
+  smash-cooldown: 12
+  gravity-radius: 6
+  gravity-duration: 2
+  gravity-cooldown: 18
+  protection-chance: 0.15
+  protection-duration: 2
+
+toxic_guardian:
+  poison-seconds: 2
+  poison-amplifier: 1      # Poison II
+  durability: 1600         # only applied on 1.20.5+ (needs max-damage support)
+
+phantom_crossbow:
+  shot-cooldown: 6
+  extra-damage: 4.0        # 2 hearts
+  mark-seconds: 4
+  mark-cooldown: 10
+  reload-hits: 5
+
+frostbite:
+  freeze-seconds: 3
+
+windrunner:
+  jump-cooldown: 6
+  dash-cooldown: 10
+  dash-speed: 0.55         # ~6 blocks
+  storm-cooldown: 15
+  storm-min-height: 5
+  storm-radius: 4
+  storm-damage: 6.0        # 3 hearts
+  dash-pvp-lock: 3         # seconds Dash is locked after being hit by a player
+
+voidwalker:
+  shift-range: 50
+  shift-cooldown: 15
+  blackhole-radius: 5
+  blackhole-duration: 3
+  blackhole-cooldown: 30
+  swap-cooldown: 25
+  mark-seconds: 6
+  mark-bonus: 1.15
+  mark-cooldown: 20
+  pvp-lock: 5              # seconds teleports are locked after being hit by a player
+
+phoenix_heart:
+  cooldown: 600            # 10 minutes
+  rebirth-health: 8.0      # 4 hearts
+  explosion-radius: 5
+  fire-seconds: 5
+  resistance-seconds: 3
+  rage-health: 6.0         # under 3 hearts -> Strength I
+
+shadow_dagger:
+  backstab-multiplier: 1.3
+  vanish-seconds: 4
+  vanish-cooldown: 25
+  blindness-seconds: 2
+  hit-lock: 5              # seconds vanish is locked after being hit by a player
+
+crying:
+  # Damage already includes everything; the plugin adds (value - 8.0) to a normal Netherite sword hit
+  damage:
+    normal: 12.32
+    rare: 14.5
+    epic: 16.32
+    legendary: 20.78
+  slow-seconds: 2          # hit target is slowed like walking on Soul Sand
+  slow-amplifier: 3        # 3 = Slowness IV (~ soul sand 60% slower); 0 = Slowness I
+
+blast_crossbow:
+  explosive-radius: 4
+  explosive-damage: 8.0    # 4 hearts at the center
+  explosive-cooldown: 10
+  incendiary-radius: 3
+  incendiary-fire-seconds: 4
+  incendiary-cooldown: 15
+  cluster-radius: 2
+  cluster-damage: 3.0
+  cluster-cooldown: 25
+
+mjolnir:
+  # Thunder Strike (Shift + Right Click) - normal version only is limited
+  thunder-range: 60
+  thunder-max-uses: 10
+  thunder-cooldown: 180     # seconds after the last use
+  # Arrow Storm (Right Click)
+  arrows-per-use: 2         # normal version consumes these; OP version needs none
+  arrow-speed: 3.0
+  arrow-delay-ticks: 3
+  # Thunder Dash (Shift + Left Click)
+  dash-vertical: 1.0
+  dash-horizontal: 2.0
+  dash-max-uses: 30
+  dash-cooldown: 120        # seconds after the last use

@@ -1,0 +1,14 @@
+name: ItemElite
+version: 1.0.0
+main: ir.snifferland.itemelite.ItemElite
+api-version: '1.21'
+description: Custom legendary items with abilities (Phantom Reaper, Frostbite, Windrunner, ...)
+commands:
+  itemelite:
+    description: Give or list ItemElite custom items
+    usage: /itemelite <give|list|reload> ...
+    permission: itemelite.admin
+permissions:
+  itemelite.admin:
+    description: Allows /itemelite
+    default: op
