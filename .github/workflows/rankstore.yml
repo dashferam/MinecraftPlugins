@@ -11,7 +11,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: mvn -B -f RankStore/pom.xml package
+          cache: maven
+          cache-dependency-path: RankStore/pom.xml
+      - name: Build with retry
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B -f RankStore/pom.xml package && exit 0
+            echo "Attempt $i failed, retrying in 40s..."
+            sleep 40
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: RankStore
