@@ -1,0 +1,13 @@
+name: RankStore
+version: 1.0.0
+main: ir.dashferam.rankstore.RankStore
+api-version: '1.20'
+author: dashferam
+description: Rank store menu
+commands:
+  store:
+    description: Open the rank store
+    usage: /store
+  rank:
+    description: Open the rank store
+    usage: /rank
