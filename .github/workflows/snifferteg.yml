@@ -1,0 +1,38 @@
+name: Build SnifferTegUniversal
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build with retry
+        working-directory: SnifferTegUniversal
+        run: |
+          for i in 1 2 3 4 5; do
+            if [ -f pom.xml ]; then
+              mvn -B package && exit 0
+            elif [ -f gradlew ]; then
+              chmod +x gradlew
+              ./gradlew build --no-daemon && exit 0
+            else
+              gradle build --no-daemon && exit 0
+            fi
+            echo "Attempt $i failed, retrying in 40s..."
+            sleep 40
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SnifferTegUniversal
+          path: |
+            SnifferTegUniversal/target/*.jar
+            SnifferTegUniversal/build/libs/*.jar
+            !**/original-*.jar
+            !**/*-sources.jar
+            !**/*-javadoc.jar

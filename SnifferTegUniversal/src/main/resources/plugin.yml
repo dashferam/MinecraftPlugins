@@ -1,0 +1,40 @@
+name: SnifferTeg
+version: 1.0.0
+main: ir.snifferland.teg.TegPlugin
+api-version: '1.20'
+description: Teg premium currency - rank shop, coin shop, admin economy commands
+softdepend: [Vault, LuckPerms]
+commands:
+  ecoteg:
+    description: Manage Teg balances
+    usage: /ecoteg <give|take|reset|reload> ...
+    permission: ecoteg.admin
+  giveteg:
+    description: Give a Teg voucher (enchanted emerald)
+    usage: /giveteg <player> <amount>
+    permission: ecoteg.give
+  rankshop:
+    description: Buy ranks with Teg
+    usage: /rankshop
+    permission: ecoteg.shop
+  coinshop:
+    description: Buy coins with Teg
+    usage: /coinshop
+    permission: ecoteg.shop
+  teg:
+    description: Show your Teg balance
+    usage: /teg
+    permission: ecoteg.balance
+permissions:
+  ecoteg.admin:
+    description: Use /ecoteg
+    default: op
+  ecoteg.give:
+    description: Use /giveteg
+    default: op
+  ecoteg.shop:
+    description: Use /rankshop and /coinshop
+    default: true
+  ecoteg.balance:
+    description: Use /teg
+    default: true

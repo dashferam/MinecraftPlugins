@@ -1,0 +1,68 @@
+# SnifferTeg - Teg premium currency
+currency: "Teg"
+
+messages:
+  prefix: "&8[&bTeg&8] &7"
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can use this."
+  unknown-player: "&cPlayer not found."
+  invalid-amount: "&cInvalid amount."
+  balance: "&7Your balance: &a{balance} Teg"
+  given: "&7Gave &a{amount} Teg &7to &f{player} &7(balance: &a{balance}&7)."
+  taken: "&7Took &c{amount} Teg &7from &f{player} &7(balance: &a{balance}&7)."
+  reset: "&7Reset &f{player}&7's Teg balance to 0."
+  received: "&7You received &a{amount} Teg&7. Balance: &a{balance}"
+  lost: "&7You lost &c{amount} Teg&7. Balance: &a{balance}"
+  reloaded: "&aConfig reloaded."
+  voucher-given: "&7Gave &f{player} &7a &a{amount} Teg &7voucher."
+  voucher-received: "&7You received a &a{amount} Teg &7voucher. Right click it to redeem."
+  voucher-redeemed: "&7Redeemed &a{amount} Teg&7. Balance: &a{balance}"
+  not-enough: "&cYou need &f{price} Teg &c(you have &f{balance}&c)."
+  rank-bought: "&7You bought &6{rank} &7({duration}) for &a{price} Teg&7."
+  coin-bought: "&7You bought &6{amount} coins &7for &a{price} Teg&7."
+  purchase-failed: "&cPurchase failed, you were not charged. Tell an admin."
+  inventory-full: "&cYour inventory is full."
+
+# -------------------------------------------------------------- rank shop
+rank-shop:
+  title: "&8Rank Shop"
+  # Commands run from console after a successful purchase.
+  # {player} {group} {days} {rank} are replaced. Default uses LuckPerms temporary groups.
+  # "accumulate" adds time if the player already has the rank.
+  commands:
+    - "lp user {player} parent addtemp {group} {days}d accumulate"
+  durations:
+    - label: "1 Month"
+      days: 30
+      multiplier: 1
+      header-material: CLOCK
+    - label: "3 Months"
+      days: 90
+      multiplier: 3
+      header-material: CLOCK
+  # name -> price for ONE month. Menu shows them in this order.
+  # group = LuckPerms group name, material = icon in the menu
+  ranks:
+    iron:      { name: "Iron",      price: 57,  group: "iron",      material: IRON_INGOT }
+    elite:     { name: "Elite",     price: 85,  group: "elite",     material: EMERALD }
+    gold:      { name: "Gold",      price: 101, group: "gold",      material: GOLD_INGOT }
+    diamond:   { name: "Diamond",   price: 150, group: "diamond",   material: DIAMOND }
+    astra:     { name: "Astra",     price: 175, group: "astra",     material: AMETHYST_SHARD }
+    legend:    { name: "Legend",    price: 240, group: "legend",    material: NETHER_STAR }
+    netherite: { name: "Netherite", price: 278, group: "netherite", material: NETHERITE_INGOT }
+    regent:    { name: "Regent",    price: 380, group: "regent",    material: GOLDEN_HELMET }
+    sniffer:   { name: "Sniffer",   price: 550, group: "sniffer",   material: SNIFFER_EGG }
+    sponsor:   { name: "Sponsor",   price: 890, group: "sponsor",   material: BEACON }
+
+# -------------------------------------------------------------- coin shop
+coin-shop:
+  title: "&8Coin Shop"
+  # Coins are the normal server money (Vault). If Vault is not installed, the fallback
+  # command is used instead ({player} {amount} are replaced), e.g. "eco give {player} {amount}".
+  fallback-command: ""
+  items:
+    - { amount: 100000,  price: 51,  material: GOLD_NUGGET }
+    - { amount: 200000,  price: 102, material: GOLD_INGOT }
+    - { amount: 350000,  price: 157, material: GOLD_BLOCK }
+    - { amount: 500000,  price: 189, material: RAW_GOLD_BLOCK }
+    - { amount: 1000000, price: 250, material: EMERALD_BLOCK }
